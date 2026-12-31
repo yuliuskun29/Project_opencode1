@@ -50,6 +50,7 @@ export const FinancialReports: React.FC = () => {
   const [startDate, setStartDate] = useState(firstDayOfMonthStr);
   const [endDate, setEndDate] = useState(todayStr);
   const [showRoundingDetail, setShowRoundingDetail] = useState(false);
+  const [showProfitDetail, setShowProfitDetail] = useState(false);
 
   // Modal Print Laporan State
   type ReportCategory =
@@ -876,10 +877,19 @@ Catatan & Sisa Tugas:
             <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
               Rincian Keuntungan per Pesanan
             </h3>
-            <span className="text-xs text-slate-500 font-medium">Periode ini</span>
+            <div className="flex items-center gap-2.5 mr-1 shrink-0">
+              <span className="text-xs text-slate-500 font-medium">Periode ini</span>
+              <button
+                onClick={() => setShowProfitDetail(!showProfitDetail)}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-xs font-bold border border-blue-200 transition-colors"
+              >
+                {showProfitDetail ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {showProfitDetail ? 'Sembunyikan' : 'Lihat Detail'}
+              </button>
+            </div>
           </div>
 
-          <div className="overflow-x-auto max-h-96">
+          <div className={`overflow-x-auto ${showProfitDetail ? 'max-h-none' : 'max-h-96'}`}>
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider sticky top-0">
                 <tr>
@@ -888,12 +898,20 @@ Catatan & Sisa Tugas:
                   <th className="py-2.5 px-3">HPP Bahan</th>
                   <th className="py-2.5 px-3">Untung Kotor</th>
                   <th className="py-2.5 px-3">Status</th>
+                  {showProfitDetail && (
+                    <>
+                      <th className="py-2.5 px-3">Tanggal</th>
+                      <th className="py-2.5 px-3">Paket</th>
+                      <th className="py-2.5 px-3 text-center">Berat Tagih</th>
+                      <th className="py-2.5 px-3">Pembayaran</th>
+                    </>
+                  )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium">
                 {periodOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-400">
+                    <td colSpan={showProfitDetail ? 9 : 5} className="py-8 text-center text-slate-400">
                       Tidak ada transaksi pada periode ini.
                     </td>
                   </tr>
@@ -924,6 +942,24 @@ Catatan & Sisa Tugas:
                             {ord.payment_status}
                           </span>
                         </td>
+                        {showProfitDetail && (
+                          <>
+                            <td className="py-2.5 px-3 text-slate-500 whitespace-nowrap">
+                              {ord.created_at
+                                ? new Date(ord.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+                                : '-'}
+                            </td>
+                            <td className="py-2.5 px-3 text-slate-600 max-w-[180px] truncate" title={ord.package_name_cached || ord.service_speed || '-'}>
+                              {ord.package_name_cached || ord.service_speed || '-'}
+                            </td>
+                            <td className="py-2.5 px-3 text-center text-slate-700 font-semibold whitespace-nowrap">
+                              {ord.billed_weight_kg != null ? `${ord.billed_weight_kg} kg` : '-'}
+                            </td>
+                            <td className="py-2.5 px-3 text-slate-600 font-semibold">
+                              {ord.payment_method || '-'}
+                            </td>
+                          </>
+                        )}
                       </tr>
                     );
                   })
