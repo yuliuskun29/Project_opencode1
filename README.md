@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Markdown
 
-## Getting Started
 
-First, run the development server:
+# Selamat Datang di RS Laundry — Sistem Informasi Manajemen Usaha Laundry
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Kelola transaksi pesanan, pantau proses cuci hingga setrika, dan cek perkembangan usaha dalam satu dashboard operasional yang terintegrasi. Aplikasi web ini dirancang untuk mempermudah pencatatan pelanggan, transaksi pesanan, pemantauan status pengerjaan secara real-time, hingga pelaporan keuangan.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🌐 **Live Demo:** [https://project-opencode1.vercel.app/](https://project-opencode1.vercel.app/)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Fitur Utama
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Autentikasi & Hak Akses (Role-Based Access Control):** Pembagian akses untuk Admin/Owner, Kasir, Operator Cuci, dan Operator Setrika.
+- **Manajemen Pesanan & Pelanggan:** Pencatatan data pelanggan, jenis layanan, rincian biaya, dan pembaruan status pesanan secara real-time.
+- **Laporan & Cetak Struk:** Fitur cetak struk transaksi serta laporan keuangan/operasional (khusus akses Admin/Owner).
+- **Sinkronisasi Cloud:** Data tersimpan dan tersinkronisasi lintas perangkat menggunakan database online.
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework:** Next.js (App Router)
+- **Database & Auth:** Supabase (PostgreSQL)
+- **Deployment:** Vercel
