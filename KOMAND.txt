@@ -1,0 +1,6 @@
+git add .
+git commit -m "Update fitur website"
+git push
+
+
+MASUKAN KE GIT UNTUK SETIAP KALI UPDATE FITUR WEBSITE

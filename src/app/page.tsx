@@ -69,7 +69,7 @@ function MainApp() {
 
   // 3. Jika sudah terautentikasi, tampilkan antarmuka internal sistem
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-white font-sans">
+    <div className="flex h-dvh w-full overflow-hidden bg-white font-sans">
       {/* Navigation Sidebar */}
       <Sidebar
         currentTab={currentTab}

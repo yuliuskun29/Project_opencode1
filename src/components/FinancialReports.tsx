@@ -19,6 +19,7 @@ import {
   Scale,
   ChevronDown,
   ChevronUp,
+  ChevronsLeft,
   Printer,
   X,
   FileText,
@@ -871,13 +872,13 @@ Catatan & Sisa Tugas:
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-2">
-        {/* Kolom Kiri: Tabel Rincian Transaksi & Margin per Order (7 Kolom) */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-1.5">
-          <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
+        {/* Kolom Kiri: Tabel Rincian Transaksi & Margin per Order — melebar ke kanan (9 kol) saat detail dibuka */}
+        <div className={`${showProfitDetail ? 'lg:col-span-9 self-start' : 'lg:col-span-7'} min-w-0 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-1.5 transition-all duration-300`}>
+          <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 pb-2 border-b border-slate-100">
+            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider min-w-0">
               Rincian Keuntungan per Pesanan
             </h3>
-            <div className="flex items-center gap-2.5 mr-1 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 mr-1">
               <span className="text-xs text-slate-500 font-medium">Periode ini</span>
               <button
                 onClick={() => setShowProfitDetail(!showProfitDetail)}
@@ -889,8 +890,8 @@ Catatan & Sisa Tugas:
             </div>
           </div>
 
-          <div className={`overflow-x-auto ${showProfitDetail ? 'max-h-none' : 'max-h-96'}`}>
-            <table className="w-full text-left text-xs">
+          <div className={`overflow-x-auto ${showProfitDetail ? 'overflow-y-auto max-h-[clamp(18rem,50dvh,30rem)]' : 'max-h-96'}`}>
+            <table className={`w-full text-left text-xs ${showProfitDetail ? 'min-w-[640px]' : ''}`}>
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider sticky top-0">
                 <tr>
                   <th className="py-2.5 px-3">Order</th>
@@ -969,28 +970,41 @@ Catatan & Sisa Tugas:
           </div>
         </div>
 
-        {/* Kolom Kanan: Pengeluaran Operasional Toko (Listrik, Gas, Sewa, dll) (5 Kolom) */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-1.5">
-          <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
+        {/* Kolom Kanan: Pengeluaran Operasional Toko (Listrik, Gas, Sewa, dll) — menyusut (3 kol) saat tabel sebelah melebar */}
+        <div className={`${showProfitDetail ? 'lg:col-span-3 self-start' : 'lg:col-span-5'} min-w-0 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-1.5 transition-all duration-300`}>
+          <div className={`flex ${showProfitDetail ? 'flex-col items-start gap-1' : 'flex-wrap justify-between items-center gap-2'} pb-2 border-b border-slate-100`}>
+            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider min-w-0">
               Biaya Operasional Toko
             </h3>
-            <span className="text-xs font-bold text-red-600">
-              Total: {formatRupiah(totalOperationalExpenses)}
-            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="text-xs font-bold text-red-600 whitespace-nowrap">
+                Total: {formatRupiah(totalOperationalExpenses)}
+              </span>
+              {showProfitDetail && (
+                <button
+                  type="button"
+                  onClick={() => setShowProfitDetail(false)}
+                  title="Kembalikan ukuran normal"
+                  aria-label="Kembalikan ukuran normal"
+                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors"
+                >
+                  <ChevronsLeft size={16} />
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Form Input Pengeluaran Cepat */}
           <form onSubmit={handleAddExpense} className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
             <span className="text-xs font-bold text-slate-700 block">Catat Pengeluaran Baru:</span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className={`grid ${showProfitDetail ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-2`}>
               <input
                 type="text"
                 required
                 placeholder="Misal: Token Listrik 100rb"
                 value={expenseName}
                 onChange={(e) => setExpenseName(e.target.value)}
-                className="col-span-2 px-3 py-1.5 text-xs rounded-lg border border-slate-300 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 text-black"
+                className={`${showProfitDetail ? '' : 'sm:col-span-2 '}px-3 py-1.5 text-xs rounded-lg border border-slate-300 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 text-black`}
               />
               <input
                 type="number"
@@ -1024,13 +1038,13 @@ Catatan & Sisa Tugas:
               periodExpenses.map((exp) => (
                 <div
                   key={exp.id}
-                  className="flex justify-between items-center p-2.5 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-xs transition-colors"
+                  className="flex justify-between items-center gap-2 p-2.5 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-xs transition-colors"
                 >
-                  <div>
-                    <span className="font-bold text-slate-900 block">{exp.expense_name}</span>
+                  <div className="min-w-0">
+                    <span className="font-bold text-slate-900 block truncate">{exp.expense_name}</span>
                     <span className="text-[10px] text-slate-400">{exp.expense_date}</span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span className="font-bold text-red-600">{formatRupiah(exp.amount)}</span>
                     <button
                       onClick={() => deleteExpense(exp.id)}
