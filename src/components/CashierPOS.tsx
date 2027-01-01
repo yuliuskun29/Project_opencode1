@@ -509,21 +509,6 @@ export const CashierPOS: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-1">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Kecepatan Pengerjaan (Durasi Jam)
-              </label>
-              <select
-                value={durationHours}
-                onChange={(e) => setDurationHours(Number(e.target.value))}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-black"
-              >
-                <option value={6}>Super Kilat (6 Jam)</option>
-                <option value={24}>Express (24 Jam / 1 Hari)</option>
-                <option value={48}>Reguler (48 Jam / 2 Hari)</option>
-                <option value={72}>Santai (72 Jam / 3 Hari)</option>
-              </select>
-            </div>
           </div>
 
           {/* 5. FITUR NOTES / CATATAN / PESAN KHUSUS DARI PELANGGAN */}
