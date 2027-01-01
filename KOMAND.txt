@@ -2,5 +2,14 @@ git add .
 git commit -m "Update fitur website"
 git push
 
-
 MASUKAN KE GIT UNTUK SETIAP KALI UPDATE FITUR WEBSITE
+
+JIKA ADA ERROR :
+2. Solusi — Tarik perubahan GitHub terlebih dahulu
+
+git pull --rebase origin main
+
+3. Setelah perintah selesai
+Jika berhasil tanpa konflik, jalankan: 
+
+git push

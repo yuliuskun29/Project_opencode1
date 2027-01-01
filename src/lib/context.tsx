@@ -98,6 +98,20 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+// Seed 492 order (433 KB source) dimuat lazy sebagai chunk terpisah setelah
+// mount, agar tidak membebani First Load JS. Digabung ke state tanpa duplikat.
+async function loadSeedOrders(): Promise<Order[]> {
+  const mod = await import('./seedOrdersOktDes2026');
+  return mod.SEED_ORDERS_OKT_DES_2026;
+}
+
+function mergeMissingOrders(prev: Order[], seed: Order[]): Order[] {
+  if (seed.length === 0) return prev;
+  const codes = new Set(prev.map((o) => o.order_code));
+  const missing = seed.filter((o) => !codes.has(o.order_code));
+  return missing.length > 0 ? [...missing, ...prev] : prev;
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [employees, setEmployees] = useState<Employee[]>(INITIAL_EMPLOYEES);
   const [inventory, setInventory] = useState<InventoryItem[]>(INITIAL_INVENTORY);
@@ -163,6 +177,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         subscription.unsubscribe();
       }
     };
+  }, []);
+
+  // 1a. Seed order Okt-Des dimuat lazy (chunk terpisah) setelah mount,
+  // lalu digabung tanpa menimpa data Supabase/LocalStorage yang sudah ada.
+  useEffect(() => {
+    let cancelled = false;
+    loadSeedOrders()
+      .then((seed) => {
+        if (!cancelled) setOrders((prev) => mergeMissingOrders(prev, seed));
+      })
+      .catch(() => { /* seed opsional, abaikan bila gagal dimuat */ });
+    return () => { cancelled = true; };
   }, []);
 
   // 1. Inisialisasi data dari Supabase atau LocalStorage saat load pertama
@@ -527,6 +553,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setPackages(INITIAL_PACKAGES);
     setRecipes(INITIAL_RECIPES);
     setOrders(INITIAL_ORDERS);
+    loadSeedOrders()
+      .then((seed) => setOrders((prev) => mergeMissingOrders(prev, seed)))
+      .catch(() => { /* seed opsional */ });
     setExpenses(INITIAL_EXPENSES);
     localStorage.removeItem('wf_employees');
     localStorage.removeItem('wf_inventory');

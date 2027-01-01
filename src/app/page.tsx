@@ -1,17 +1,53 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AppProvider, useApp } from '@/lib/context';
 import { Sidebar, MobileSidebarTrigger, TabType } from '@/components/Sidebar';
-import { DashboardView } from '@/components/DashboardView';
-import { CashierPOS } from '@/components/CashierPOS';
-import { OrdersManager } from '@/components/OrdersManager';
-import { PricelistEditor } from '@/components/PricelistEditor';
-import { InventoryManager } from '@/components/InventoryManager';
-import { EmployeeManager } from '@/components/EmployeeManager';
-import { FinancialReports } from '@/components/FinancialReports';
-import { LoginPage } from '@/components/LoginPage';
 import { Loader2 } from 'lucide-react';
+
+// Perf: tiap tab dimuat lazy (chunk terpisah) hanya saat tab dibuka.
+// First Load hanya berisi shell + sidebar + konteks, bukan semua halaman.
+function TabLoading() {
+  return (
+    <div className="flex-1 flex items-center justify-center py-16">
+      <Loader2 size={28} className="animate-spin text-cyan-600" />
+    </div>
+  );
+}
+
+const DashboardView = dynamic(
+  () => import('@/components/DashboardView').then((m) => m.DashboardView),
+  { loading: () => <TabLoading /> }
+);
+const CashierPOS = dynamic(
+  () => import('@/components/CashierPOS').then((m) => m.CashierPOS),
+  { loading: () => <TabLoading /> }
+);
+const OrdersManager = dynamic(
+  () => import('@/components/OrdersManager').then((m) => m.OrdersManager),
+  { loading: () => <TabLoading /> }
+);
+const PricelistEditor = dynamic(
+  () => import('@/components/PricelistEditor').then((m) => m.PricelistEditor),
+  { loading: () => <TabLoading /> }
+);
+const InventoryManager = dynamic(
+  () => import('@/components/InventoryManager').then((m) => m.InventoryManager),
+  { loading: () => <TabLoading /> }
+);
+const EmployeeManager = dynamic(
+  () => import('@/components/EmployeeManager').then((m) => m.EmployeeManager),
+  { loading: () => <TabLoading /> }
+);
+const FinancialReports = dynamic(
+  () => import('@/components/FinancialReports').then((m) => m.FinancialReports),
+  { loading: () => <TabLoading /> }
+);
+const LoginPage = dynamic(
+  () => import('@/components/LoginPage').then((m) => m.LoginPage),
+  { loading: () => <TabLoading /> }
+);
 
 const SIDEBAR_COLLAPSED_KEY = 'rs_laundry_sidebar_collapsed';
 

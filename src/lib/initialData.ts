@@ -1,5 +1,6 @@
 import { Employee, InventoryItem, ServicePackage, ServicePackageRecipe, Order, OperationalExpense } from '@/types';
-import { SEED_ORDERS_OKT_DES_2026 } from '@/lib/seedOrdersOktDes2026';
+// Catatan perf: SEED_ORDERS_OKT_DES_2026 (492 order) sengaja TIDAK diimpor di sini.
+// Dimuat lazy via dynamic import() di context.tsx agar tidak masuk bundle awal.
 
 export const INITIAL_EMPLOYEES: Employee[] = [
   {
@@ -324,7 +325,6 @@ export const INITIAL_ORDERS: Order[] = [
     cashier_id: 'emp-1',
     cashier_name: 'Siti Rahmawati',
   },
-  ...SEED_ORDERS_OKT_DES_2026,
 ];
 
 export const INITIAL_EXPENSES: OperationalExpense[] = [
